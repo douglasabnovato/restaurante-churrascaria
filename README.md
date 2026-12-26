@@ -102,14 +102,16 @@ Abaixo estão alguns prints que ilustram o funcionamento do Sabor & Churrasco, c
 
 ### 🖥️ Visão Desktop
 <p align="center">
-  <img src="./.github/1-desktop-home.jpeg" alt="Desktop Home" width="800px">
+  <img src="./.github/cardapio-computador-2026-12-26.jpg" alt="Cardápio no computador: a foto do buffet, os combos de churrasco com preço e quantidade e o subtotal no rodapé" width="800px">
 </p>
+
+*Cardápio no computador e no celular: site no ar em 26/12/2026, com preços ilustrativos e nenhum pedido feito. O banner, a mensagem do WhatsApp e o Dashboard são capturas de agosto de 2026.*
 
 ---
 
 ### 📱 Visão Mobile & Experiência do Cliente
 <p align="center">
-  <img src="./.github/2-mobile-home.jpeg" alt="Mobile Home" width="280px">
+  <img src="./.github/cardapio-celular-2026-12-26.jpg" alt="Cardápio no celular, a 375 px: a foto do buffet, o primeiro combo com os botões de quantidade e o subtotal" width="280px">
   &nbsp;&nbsp;&nbsp;&nbsp;
   <img src="./.github/3-mobile-banner.jpeg" alt="Mobile Banner" width="280px">
 </p>
