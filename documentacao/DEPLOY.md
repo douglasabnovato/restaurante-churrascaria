@@ -95,10 +95,10 @@ O deploy do CI só roda com a Variable `PAGES_VIA_ACTIONS` igual a `true`. Sem e
    cd /c/douglasabnovato-github/restaurante-churrascaria
    npm install
    npm run test:rules
-   npx firebase-tools login
-   npx firebase-tools deploy --only firestore:rules --project <ID do projeto>
+   npx firebase-tools@15.39.0 login
+   npx firebase-tools@15.39.0 deploy --only firestore:rules --project <ID do projeto>
    ```
-   O projeto não tem `.firebaserc`, por isso o `--project` (o mesmo valor de `VITE_FIREBASE_PROJECT_ID`). Depois de publicar, o `npm run deploy:rules` também pode ser usado com `npx firebase-tools use <ID do projeto>` feito uma vez.
+   O projeto não tem `.firebaserc`, por isso o `--project` (o mesmo valor de `VITE_FIREBASE_PROJECT_ID`). Depois de publicar, o `npm run deploy:rules` também pode ser usado com `npx firebase-tools@15.39.0 use <ID do projeto>` feito uma vez.
 4. Conferir: abrir o site antigo em aba anônima e ir ao painel: a lista de pedidos não carrega mais.
 
 ### Etapa 1 · Validar localmente (Git Bash)
