@@ -69,13 +69,15 @@ As rotas são por hash (`#/painel`), então o GitHub Pages não precisa de `404.
 
 Branch principal: **`main`**.
 
-### Estado em 16/11/2026: o que já foi feito e o que falta
+### Estado em 26/12/2026: o que já foi feito e o que falta
 
-Conferido em 16/11/2026 com `gh api repos/douglasabnovato/restaurante-churrascaria/pages` (fonte `main:/docs`, tipo `legacy`), `gh api .../actions/variables` (nenhuma Variable) e `curl` no site (HTTP 200, `<title>sabor-e-churrasco</title>`, o build antigo).
+**Por que o site ainda é o de agosto:** o Pages publica a pasta `docs/` da `main`, e o último build gravado nela é de 25/08/2026 (`b981bcc`). Desde então o build vai para `dist/`, que só o GitHub Actions publica. O job `deploy` existe, mas está parado até as etapas 0, 2 e 4.
+
+Conferido em 26/12/2026 com `gh api repos/douglasabnovato/restaurante-churrascaria/pages` (fonte `main:/docs`, tipo `legacy`), `gh api .../actions/variables` (nenhuma Variable) e `curl` no site (HTTP 200, `<title>sabor-e-churrasco</title>`, o build antigo).
 
 | Etapa | Situação |
 |---|---|
-| 0 · Regras do Firestore | Feita em 01/11/2026 (#2) |
+| 0 · Regras do Firestore | **Refazer** (responsável): publicadas em 01/11/2026 (#2), mas mudaram em 18/11/2026 (`1faad27`, #13). Com as regras antigas, o pedido com observação não chega ao painel |
 | 1 · Validar localmente | O CI faz em todo PR (job `web`: Vitest, regras no emulador, Playwright e build) |
 | 2 · Variables | **Falta** (responsável, #2) |
 | 3 · Subir para o GitHub | Feita: `.env` fora do Git e workflow em `.github/workflows/ci.yml`. A pasta `docs/` fica até a etapa 4, porque o site no ar sai dela |
@@ -84,13 +86,13 @@ Conferido em 16/11/2026 com `gh api repos/douglasabnovato/restaurante-churrascar
 
 O deploy do CI só roda com a Variable `PAGES_VIA_ACTIONS` igual a `true`. Sem ela, a `main` fica verde e o Pages continua servindo `docs/`.
 
-### Etapa 0 · Segurança (fazer hoje, antes do push)
+### Etapa 0 · Segurança (antes de publicar)
 
 1. Console do Firebase → **Authentication → Método de login → E-mail/senha**: ativar. Em **Usuários**, criar o usuário da equipe e copiar o **UID**.
 2. **Firestore → Dados**: criar a coleção `staff` com um documento cujo ID é esse UID (ex.: `{ "nome": "Caixa" }`).
 3. No Git Bash:
    ```bash
-   cd /c/ambiente-projeto/ser-mvp/restaurante-churrascaria
+   cd /c/douglasabnovato-github/restaurante-churrascaria
    npm install
    npm run test:rules
    npx firebase-tools login
@@ -101,7 +103,7 @@ O deploy do CI só roda com a Variable `PAGES_VIA_ACTIONS` igual a `true`. Sem e
 
 ### Etapa 1 · Validar localmente (Git Bash)
 
-1. `cd /c/ambiente-projeto/ser-mvp/restaurante-churrascaria`
+1. `cd /c/douglasabnovato-github/restaurante-churrascaria`
 2. Conferir que o `.env` tem as variáveis do `.env.example` (incluindo `VITE_WHATSAPP_NUMBER`).
 3. `npm test` (esperado: 16 testes em 16/11/2026) e `npm run test:rules` (precisa de Java 21, a versão do CI)
 4. `npm run build` (gera `dist/`) e `npm run preview`: abrir `http://localhost:4173/restaurante-churrascaria/`, montar um pedido e ir a `#/painel`, que pede login.
