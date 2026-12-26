@@ -90,7 +90,7 @@ Depois disso, rodar o workflow CI na `main` (Actions → CI → Run workflow) e 
 
 ### 🌐 Em produção
 
-- URL: https://douglasabnovato.github.io/restaurante-churrascaria/ (responde com HTTP 200 em 16/11/2026). **Atenção:** o que está no ar ainda é o build antigo da pasta `docs/`, sem o painel com login. A versão atual entra no ar quando o Pages passar a publicar pelo Actions ([#2](https://github.com/douglasabnovato/restaurante-churrascaria/issues/2)).
+- URL: https://douglasabnovato.github.io/restaurante-churrascaria/ (responde com HTTP 200 em 26/12/2026). **Atenção:** o que está no ar ainda é o build antigo da pasta `docs/`, sem o painel com login. A versão atual entra no ar quando o Pages passar a publicar pelo Actions ([#2](https://github.com/douglasabnovato/restaurante-churrascaria/issues/2)).
 - Hospedagem prevista: GitHub Pages publicado pelo GitHub Actions a cada push na `main` (variáveis `VITE_*` e `PAGES_VIA_ACTIONS=true` nas Variables do repositório) + Firebase (Auth e Firestore, plano Spark). As regras do Firestore já estão publicadas.
 - Passo a passo, incluindo a publicação das regras do Firestore: [documentacao/DEPLOY.md](documentacao/DEPLOY.md)
 
