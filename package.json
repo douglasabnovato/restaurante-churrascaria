@@ -35,6 +35,7 @@
     "vue-tsc": "^3.3.11"
   },
   "overrides": {
+    "@grpc/grpc-js": "^1.14.7",
     "workbox-build": {
       "glob": "^15.0.16"
     }

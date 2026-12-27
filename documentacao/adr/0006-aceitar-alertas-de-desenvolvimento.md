@@ -1,6 +1,6 @@
 # ADR-06: Aceitar os alertas de desenvolvimento do Dependabot
 
-- **Status:** Aceita
+- **Status:** Aceita em 16/11/2026 pela regra geral abaixo, sem aceite do responsável alerta por alerta. Em 27/12/2026 os alertas que sobravam (nº 10, 11 e 21) passaram a ter correção: ver os adendos. Até ela chegar à `main`, os nº 10 e 11 ficam **à espera do aceite do responsável**.
 - **Data:** 16/11/2026
 - **Origem:** ordem do responsável repassada pelo DG líder em 16/11/2026:
 
@@ -48,9 +48,20 @@ Os alertas não são dispensados nem fechados pela API. Esta ADR só registra a 
 
 ## Adendo de 27/12/2026: o `minimatch` sai da lista de aceitos
 
-Os alertas nº 21 e nº 30 passam a ter correção, e o aceite do nº 21 deixa de ser preciso quando esta versão chegar à `main`. Os do `@grpc/grpc-js` (nº 10 e 11) continuam aceitos.
+Os alertas nº 21 e nº 30 passam a ter correção, e o aceite do nº 21 deixa de ser preciso quando esta versão chegar à `main`. Os do `@grpc/grpc-js` (nº 10 e 11) estão no adendo seguinte.
 
 - **O que muda:** `overrides` no `package.json` põe o `glob` 15.0.16 no `workbox-build`, no lugar do 11.1.0. O `glob` 15 pede o `minimatch` 11.0.28, acima da faixa dos dois alertas.
 - **Por que não só o `minimatch`:** o `glob` 11 com o `minimatch` 11 não acha arquivo nenhum e não dá erro. Testado em 27/12/2026: o build passou, mas o `sw.js` saiu com 5 arquivos (ícones e manifesto) em vez de 12, sem o `index.html`, o JavaScript e o CSS. O site deixaria de abrir sem internet.
 - **A trava:** `scripts/conferir-sw.mjs` roda no fim do `npm run build` e falha se faltar o `index.html` ou algum `.js` ou `.css` de `assets/` na lista do `sw.js`.
 - **Rever** quando o `workbox-build` pedir o `glob` 14.0.6 ou mais novo: o `overrides` pode sair, e a trava fica.
+
+## Adendo de 27/12/2026: o `@grpc/grpc-js` também sai
+
+Esta ADR dizia que forçar a versão corrigida não traria ganho para o site. Isso continua certo, mas a correção evita pedir um aceite de risco para um alerta de gravidade alta.
+
+- **Origem do aceite antigo:** só a regra geral de 16/11/2026, citada acima. O responsável não aceitou os nº 10 e 11 um a um.
+- **O que muda:** `overrides` no `package.json` põe o `@grpc/grpc-js` 1.14.7 no lugar do 1.9.16. Os dois alertas pedem a 1.13.6 ou mais nova.
+- **Por que não só atualizar o Firebase:** o `@firebase/firestore` 4.17.2 pede `~1.9.0`. Quem pede `~1.14.7` é o 4.21.0, do `firebase` 13.5.0, que é versão maior.
+- **Medido em 27/12/2026, em Node:** com um servidor HTTP/2 local que recusa tudo, leitura, escrita e transação do Firestore dão a mesma resposta com a 1.9.16 e com a 1.14.7.
+- **Só o CI prova:** `npm run test:rules` e `npm run test:e2e:painel`, com o emulador do Firestore.
+- **Rever** quando o projeto subir para o `firebase` 13.5 ou mais novo: este `overrides` pode sair.
