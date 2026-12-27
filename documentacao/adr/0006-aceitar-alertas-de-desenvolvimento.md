@@ -45,3 +45,12 @@ Os alertas não são dispensados nem fechados pela API. Esta ADR só registra a 
 - Se uma busca no `dist/` passar a achar `grpc-js`, `minimatch` ou `deepmerge`.
 - Se o `@firebase/firestore` subir o pino do `@grpc/grpc-js` para 1.13.6 ou mais nova, ou se sair o `deepmerge` corrigido.
 - Numa migração do `vite-plugin-pwa` para a versão 2 (#32).
+
+## Adendo de 27/12/2026: o `minimatch` sai da lista de aceitos
+
+Os alertas nº 21 e nº 30 passam a ter correção, e o aceite do nº 21 deixa de ser preciso quando esta versão chegar à `main`. Os do `@grpc/grpc-js` (nº 10 e 11) continuam aceitos.
+
+- **O que muda:** `overrides` no `package.json` põe o `glob` 15.0.16 no `workbox-build`, no lugar do 11.1.0. O `glob` 15 pede o `minimatch` 11.0.28, acima da faixa dos dois alertas.
+- **Por que não só o `minimatch`:** o `glob` 11 com o `minimatch` 11 não acha arquivo nenhum e não dá erro. Testado em 27/12/2026: o build passou, mas o `sw.js` saiu com 5 arquivos (ícones e manifesto) em vez de 12, sem o `index.html`, o JavaScript e o CSS. O site deixaria de abrir sem internet.
+- **A trava:** `scripts/conferir-sw.mjs` roda no fim do `npm run build` e falha se faltar o `index.html` ou algum `.js` ou `.css` de `assets/` na lista do `sw.js`.
+- **Rever** quando o `workbox-build` pedir o `glob` 14.0.6 ou mais novo: o `overrides` pode sair, e a trava fica.
