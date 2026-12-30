@@ -6,7 +6,7 @@
 
 ## Estado e próximos passos (ciclo de 16/11/2026)
 
-Nível: Vitrine (N2). **8 de 12** critérios do MVP atendidos; **finalizado**: os que faltam (3, 5, 7 e 10) dependem do responsável, com issue. Os alertas do Dependabot estão todos decididos: 11 corrigidos na sprint-19 e 4 aceitos na [ADR-06](documentacao/adr/0006-aceitar-alertas-de-desenvolvimento.md), porque não chegam ao navegador. A `main` só recebe PR com o job `web` do CI verde (ruleset `principal-protegida`). O site no ar (https://douglasabnovato.github.io/restaurante-churrascaria/, HTTP 200 em 16/11/2026) ainda é o build antigo da pasta `docs/`: a publicação pelo Actions espera a troca da fonte do Pages (#2).
+Nível: Vitrine (N2). **7 de 12** critérios do MVP atendidos; **finalizado: não**. Os que faltam (3, 5, 7, 9 e 10) dependem do responsável, com issue. O `package-lock.json` desta versão corrige os alertas do Dependabot que estavam abertos; no critério 9 falta decidir o alerta da chave do Google (#40). A `main` só recebe PR com o job `web` do CI verde (ruleset `principal-protegida`). O site no ar (https://douglasabnovato.github.io/restaurante-churrascaria/, HTTP 200 em 16/11/2026) ainda é o build antigo da pasta `docs/`: a publicação pelo Actions espera a troca da fonte do Pages (#2).
 
 O conteúdo do restaurante (endereço, horário, preços) é tratado como ilustrativo até o responsável dizer se o cliente é real ([#30](https://github.com/douglasabnovato/restaurante-churrascaria/issues/30)).
 
@@ -36,19 +36,12 @@ O conteúdo do restaurante (endereço, horário, preços) é tratado como ilustr
 
 **O que queremos fazer**
 - [#2](https://github.com/douglasabnovato/restaurante-churrascaria/issues/2) Publicar a versão atual do site (responsável).
-- [#12](https://github.com/douglasabnovato/restaurante-churrascaria/issues/12) Criar a conta do GoatCounter (responsável).
-- [#29](https://github.com/douglasabnovato/restaurante-churrascaria/issues/29) Ligar os alertas do Dependabot (feito pelo responsável em 16/11/2026; evidência comentada na issue).
+- [#12](https://github.com/douglasabnovato/restaurante-churrascaria/issues/12) Conferir as visitas no painel do GoatCounter (responsável; a conta responde desde 25/12/2026).
 - [#30](https://github.com/douglasabnovato/restaurante-churrascaria/issues/30) Decidir se o restaurante é cliente real ou exemplo ilustrativo (responsável).
 - [#16](https://github.com/douglasabnovato/restaurante-churrascaria/issues/16) Confirmar a meta da hipótese (responsável).
-- [#21](https://github.com/douglasabnovato/restaurante-churrascaria/issues/21) e [#11](https://github.com/douglasabnovato/restaurante-churrascaria/issues/11) Conferir e fechar (responsável): ciclos já mesclados e `main` protegida.
 - [#9](https://github.com/douglasabnovato/restaurante-churrascaria/issues/9) Medir e reduzir o LCP móvel no site publicado (depois da #2).
-- [#31](https://github.com/douglasabnovato/restaurante-churrascaria/issues/31) Testar o painel da equipe no navegador com os emuladores.
 - [#13](https://github.com/douglasabnovato/restaurante-churrascaria/issues/13) Mostrar a observação do pedido no painel.
-- [#18](https://github.com/douglasabnovato/restaurante-churrascaria/issues/18) Fechar o delivery em feriados e dias de exceção.
 - [#23](https://github.com/douglasabnovato/restaurante-churrascaria/issues/23) Servir a primeira imagem do carrossel pelo próprio site.
-- [#26](https://github.com/douglasabnovato/restaurante-churrascaria/issues/26) Validar com uma pessoa de fora.
-- [#27](https://github.com/douglasabnovato/restaurante-churrascaria/issues/27) Acompanhar o alerta do `@grpc/grpc-js` no Firebase.
-- [#32](https://github.com/douglasabnovato/restaurante-churrascaria/issues/32) Atualizar as dependências de desenvolvimento com versão maior.
 
 **Onde está a documentação**
 - Estado e critérios: [documentacao/MVP.md](documentacao/MVP.md).
@@ -75,7 +68,7 @@ As regras do Firestore já estão publicadas (01/11/2026). Falta publicar a vers
 5. Em [Settings → Pages](https://github.com/douglasabnovato/restaurante-churrascaria/settings/pages), trocar **Source** para **GitHub Actions**.
 6. Criar a variável `PAGES_VIA_ACTIONS` com o valor `true`.
 
-Também do responsável: fechar a #29 (alertas ligados em 16/11/2026), e dizer se o cliente é real (#30).
+Também do responsável: dizer se o cliente é real (#30).
 
 Depois disso, rodar o workflow CI na `main` (Actions → CI → Run workflow) e conferir que o painel pede login. O PR #1 já foi integrado: antes do `git pull` no clone local, guardar uma cópia do `.env`, porque o merge o apaga da pasta. Detalhes em [documentacao/DEPLOY.md](documentacao/DEPLOY.md).
 
@@ -138,7 +131,7 @@ Abaixo estão alguns prints que ilustram o funcionamento do Sabor & Churrasco, c
 
 - **Frontend:** Vue 3 (Composition API) + TypeScript + Vite
 - **Estilização:** Tailwind CSS (Design System customizado com a paleta oficial da marca)
-- **PWA Plugin:** `@vite-pwa/plugin` (Suporte offline e *Add to Home Screen*)
+- **PWA Plugin:** `vite-plugin-pwa` (Suporte offline e *Add to Home Screen*)
 - **Backend & Banco de Dados:** Google Cloud Firestore (Serverless com sincronização em tempo real via `onSnapshot`)
 - **Integração:** WhatsApp Direct-to-Chat (`wa.me`) com códigos de pedido formatados (`SCXXXXMMAAAA`)
 - **Hospedagem / CI/CD:** GitHub Pages publicado pelo GitHub Actions (build em `dist/`, fora do Git)
