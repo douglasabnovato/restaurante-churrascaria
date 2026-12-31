@@ -106,7 +106,7 @@ Abaixo estão alguns prints que ilustram o funcionamento do Sabor & Churrasco, c
 <p align="center">
   <img src="./.github/cardapio-celular-2026-12-26.jpg" alt="Cardápio no celular, a 375 px: a foto do buffet, o primeiro combo com os botões de quantidade e o subtotal" width="280px">
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./.github/3-mobile-banner.jpeg" alt="Mobile Banner" width="280px">
+  <img src="./.github/3-mobile-banner.jpeg" alt="Cardápio no celular: combos de churrasco com preço e quantidade, a faixa Prato do Dia do Chef a R$ 25,00 e o começo dos pratos e cortes especiais" width="280px">
 </p>
 
 ---
@@ -119,8 +119,8 @@ Abaixo estão alguns prints que ilustram o funcionamento do Sabor & Churrasco, c
       <td align="center"><b>Dashboard de Pedidos (Tempo Real)</b></td>
     </tr>
     <tr>
-      <td><img src="./.github/4-whatsapp-pedido.jpeg" alt="WhatsApp Pedido" width="350px"></td>
-      <td><img src="./.github/5-dashboard.jpeg" alt="Dashboard" width="450px"></td>
+      <td><img src="./.github/4-whatsapp-pedido.jpeg" alt="Pedido de exemplo enviado pelo WhatsApp: cinco itens com preço, o total de R$ 112,00 e a Mesa 12" width="350px"></td>
+      <td><img src="./.github/5-dashboard.jpeg" alt="Dashboard de Pedidos no computador: 2 pedidos, R$ 242,00 no total e a tabela com código, data, local, valor, status e o botão Ver Detalhes" width="450px"></td>
     </tr>
   </table>
 </div>
