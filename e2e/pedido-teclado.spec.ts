@@ -171,4 +171,12 @@ test('mesa vazia mostra o erro sem fechar o diálogo', async ({ page }) => {
   await expect(page.getByRole('dialog')).toBeVisible()
   expect(await focoDentroDoDialogo(page)).toBe(true)
 })
+
+test('o carrossel mostra uma legenda por vez, também durante a troca', async ({ page }) => {
+  await page.goto('./')
+  const carrossel = page.getByRole('region', { name: 'Destaques da casa' })
+  await expect(carrossel.locator('p')).toHaveText(['Carnes nobres preparadas diariamente na brasa'])
+  await carrossel.getByRole('button', { name: 'Continuar destaques' }).click()
+  await expect(carrossel.locator('p')).toHaveText(['Buffet de saladas e pratos quentes variados'], { timeout: 10000 })
+})
 /* Fim de pedido-teclado.spec.ts */
